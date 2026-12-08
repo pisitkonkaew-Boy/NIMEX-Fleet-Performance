@@ -50,7 +50,7 @@ table.t tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--gold-l);color:var(-
 .kpi .v small{font-size:13px;font-weight:500;opacity:.8}
 .kpi .d{font-size:12.5px;color:#cfdcf2;line-height:1.3}
 .kpi .g{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:7px;background:var(--bar);color:#fff;font-family:var(--font-h);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
-.up{color:#9fe3c4}.dn{color:#ffb3bf}
+.up{color:#8fb8ff}.dn{color:#ffb3bf}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0;position:relative}
 .card::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
 .card>h2{font-size:16px;text-align:center}
@@ -191,7 +191,7 @@ table.t td.badt{color:var(--bad)}
 .chart text{font-family:Prompt,sans-serif}
 .k-sub{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 @media (min-width:640px){.kpi .l{padding-inline:36px}}
-.kpi .d .up{color:#9fe3c4}.kpi .d .dn{color:#ffb3bf}
+.kpi .d .up{color:#8fb8ff}.kpi .d .dn{color:#ffb3bf}
 table.t th{padding:9px 10px}table.t th:has(button){padding:0}
 
 /* ---------- unified dashboard additions ---------- */
@@ -262,7 +262,7 @@ fieldset.xg legend{font-family:var(--font-h);font-weight:600;font-size:13.5px;pa
 .ovf-ic svg{width:15px;height:15px}
 .ovf .kpis{margin:0}
 .k-ab i{font-style:normal;font-size:11px;line-height:1.2}
-.k-ab i .up{color:#9fe3c4}.k-ab i .dn{color:#ffb3bf}.k-ab i .nt{color:#cfdcf2}
+.k-ab i .up{color:#8fb8ff}.k-ab i .dn{color:#ffb3bf}.k-ab i .nt{color:#cfdcf2}
 .kpi.hero{background:linear-gradient(160deg,#0b3a8a,#071f4a 70%);border:2px solid var(--gold-l);padding-top:14px;padding-bottom:16px}
 .kpi.hero .l{font-size:15px;color:#f0d57a}
 .kpi.hero .v{font-size:40px}
@@ -283,7 +283,7 @@ table.ovt2 tbody tr.sum td:first-child{background:inherit}
 .ovtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ovtools .ovdim{margin-left:auto}
 .ovt2 td small.dl{display:block;font-size:11px;line-height:1.2;margin-top:2px;white-space:nowrap}
-.ovt2 small.dl .up{color:var(--ok,#157a4f)}.ovt2 small.dl .dn{color:var(--bad,#b8334a)}.ovt2 small.dl .nt{color:var(--muted)}
+.ovt2 small.dl .up{color:var(--ok,#1d57b8)}.ovt2 small.dl .dn{color:var(--bad,#b8334a)}.ovt2 small.dl .nt{color:var(--muted)}
 .ovt2 .sum small.dl{font-weight:500}
 @media (max-width:639px){.ovtools .ovdim{margin-left:0;width:100%;overflow-x:auto}}
 /* chart cards: PPTX button + graph page pickers */

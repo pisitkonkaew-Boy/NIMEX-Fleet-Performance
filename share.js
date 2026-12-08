@@ -9,7 +9,7 @@ const C169=[['vt','ตามชนิดรถ (พร้อมจำนวน�
 /* grades: A–F thresholds per metric (settings), cost keeps its own thresholds */
 function grTh(m){if(m.id==='cd')return MD.ST.costDist;if(m.id==='cr')return MD.ST.costRecv;const g=(MD.ST.grades||{})[m.id];return Array.isArray(g)&&g.length===4&&g.every(x=>x!==''&&x!=null&&Number.isFinite(+x))?g.map(Number):null}
 function grOf(m,v){const t=grTh(m);if(!t||v==null||!Number.isFinite(v))return null;if(m.hi===false)return v<t[0]?'A':v<t[1]?'B':v<t[2]?'C':v<t[3]?'D':'F';return v>=t[0]?'A':v>=t[1]?'B':v>=t[2]?'C':v>=t[3]?'D':'F'}
-const GCOL={A:'#123f8c',B:'#6e93d6',C:'#d4a72c',D:'#d9822b',F:'#b8334a'},GOOD='#157a4f',BAD='#b8334a';
+const GCOL={A:'#123f8c',B:'#6e93d6',C:'#d4a72c',D:'#d9822b',F:'#b8334a'},GOOD='#1d57b8',BAD='#b8334a';
 const stKey=m=>m.id==='eff'?'eff':m.id==='effx'?'effx':m.k==='sla'?'sla':null;
 const stTxt={g:'ดี',w:'เฝ้าระวัง',c:'ควรแก้ไข'};
 /* good / bad of a change: hi true = up is good, hi false = down is good, null = neutral */
@@ -36,7 +36,7 @@ SM.forEach(m=>XS.push({g:'ดีสุด/แย่สุด',k:'bw_'+m.id,t:`${
 XG.push('ดีสุด/แย่สุด');
 /* ---- 16:9 infographic: 1920 × 1080 SVG → PNG at scale 2 ---- */
 const IW=1920,IH=1080;
-function card169(m,cur,prv,x,y,w,h){const v=val(cur,m),p=prv?val(prv,m):null,ab=val(cur,m,1),cc=val(cur,m,2),g=grOf(m,v),sk=stKey(m),st=!g&&sk&&v!=null?stOf(sk,v):null,dg=dGood(m,v,p),dc=p==null||v==null?'#cfdcf2':dg>0?'#7ee2a8':dg<0?'#ff9aa8':'#e6d79c';
+function card169(m,cur,prv,x,y,w,h){const v=val(cur,m),p=prv?val(prv,m):null,ab=val(cur,m,1),cc=val(cur,m,2),g=grOf(m,v),sk=stKey(m),st=!g&&sk&&v!=null?stOf(sk,v):null,dg=dGood(m,v,p),dc=p==null||v==null?'#cfdcf2':dg>0?'#8fb8ff':dg<0?'#ff9aa8':'#e6d79c';
  const big=h>150,vt=v==null?'–':gf(m,v),chipW=g?34:0,avail=w-32-chipW-10,fs=Math.max(22,Math.min(big?44:34,avail/(vt.length*.6+(m.u?m.u.length*.25:0)))),lfs=w<210?15:16.5,maxL=Math.floor((w-26)/(lfs*.47)),lab=m.l.length>maxL?m.l.slice(0,maxL-1)+'…':m.l;
  const extra=m.id==='act'&&cur&&cur.plan&&cur.plan[0]!=null?`แผน ${fmtN(cur.plan[0])} คัน · ต่าง ${(cur.gap[0]>0?'+':'')}${fmtN(cur.gap[0])}`:'',yv=big?84:68,cy=yv-fs*.36;
  return`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="16" fill="${NAVY}"/><rect y="${h-6}" width="${w}" height="6" rx="3" fill="${g?GCOL[g]:st?stCol(st):GOLD}"/>
@@ -86,7 +86,7 @@ function info169(){const cfg=i169(),k=keepFn(),cur=ovAll(k,false),prv=ovAll(k,tr
   let leg='';if(legH){let lx=0;const per2=S2.legend.map(([,t])=>34+String(t).length*9);const tw=per2.reduce((a,b)=>a+b,0);lx=(iw-tw)/2;S2.legend.forEach(([col,t],j)=>{leg+=`<rect x="${lx}" y="2" width="14" height="14" rx="3" fill="${col}"/><text x="${lx+20}" y="14" font-size="14" fill="${INK}">${esc(t)}</text>`;lx+=per2[j]})}
   let inner='';try{const sv=S2.svg(Math.round(iw),Math.round(ih)),vb=sv.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),sc=Math.min(iw/+vb[1],ih/+vb[2]);inner=`<g transform="translate(${(iw-vb[1]*sc)/2} ${legH}) scale(${sc})">${sv.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/ data-(tip|act)="[^"]*"/g,'').replace(/ style="cursor:pointer"/g,'')}</g>`}catch(e){console.error(e);inner=`<text x="${iw/2}" y="${ih/2}" text-anchor="middle" fill="${BAD}">สร้างกราฟไม่สำเร็จ</text>`}
   b+=`<g transform="translate(${x} ${y})"><rect width="${gw}" height="${gh}" rx="16" fill="#fff" stroke="#dbe3f0"/><rect x="${gw*.15}" y="-1.2" width="${gw*.7}" height="2.4" fill="${GOLD}"/><text x="${gw/2}" y="30" text-anchor="middle" font-size="19" font-weight="600" fill="${NAVY}">${esc(S2.t)}</text><text x="${gw/2}" y="50" text-anchor="middle" font-size="13" fill="${MUT}">${esc(S2.note||'')}</text><g transform="translate(18 ${top})">${leg}${inner}</g></g>`});
- const fx=`ประสิทธิภาพ = บิลส่งได้ ÷ บิลบนรถ · SLA ทุกสาเหตุ = On time ÷ บิลทั้งหมด · %ต้นทุน = ต้นทุน ÷ รายได้ · AB/CC ต่อคันแยกตามชนิดรถ (042 = CC) · เขียว = ดีขึ้น แดง = แย่ลง เทียบ${prevLabel()} · บิลต้นทาง 680/690 นับเป็น 691`;
+ const fx=`ประสิทธิภาพ = บิลส่งได้ ÷ บิลบนรถ · SLA ทุกสาเหตุ = On time ÷ บิลทั้งหมด · %ต้นทุน = ต้นทุน ÷ รายได้ · AB/CC ต่อคันแยกตามชนิดรถ (042 = CC) · น้ำเงิน = ดีขึ้น แดง = แย่ลง เทียบ${prevLabel()} · บิลต้นทาง 680/690 นับเป็น 691`;
  b+=`<rect y="${IH-foot}" width="${IW}" height="${foot}" fill="${NAVY}"/><rect y="${IH-foot}" width="${IW}" height="3" fill="${GOLD}"/><text x="${IW/2}" y="${IH-foot/2+6}" text-anchor="middle" font-size="15" fill="#dfe8f7">${esc(fx)}</text>`;
  return wrap(IW,IH,b)}
 window.__exp=Object.assign(window.__exp||{},{info169,bwData,SM});
@@ -114,3 +114,11 @@ ACT.i169back=()=>window.openExport();
 (()=>{const base=window.openExport;window.openExport=function(){base();const bs=document.querySelector('.sheet .btns');if(!bs)return;const old=bs.querySelector('[data-act="doinfo"]');if(old)old.textContent='อินโฟกราฟิก A4';
  bs.insertAdjacentHTML('beforeend',`<button class="btn" data-act="i169" style="background:linear-gradient(180deg,#f0d57a,#d4af37);color:#0a2a5e">อินโฟกราฟิก 16:9</button><button class="btn alt" data-act="i169set">ตั้งค่า 16:9 และเกรด</button>`);
  const fs=[...document.querySelectorAll('.sheet fieldset.xg')].find(f=>f.querySelector('legend').textContent==='ดีสุด/แย่สุด');if(fs)fs.insertAdjacentHTML('beforeend','<p class="note" style="text-align:left;margin:4px 0 0">DC ดีสุด 5 + แย่สุด 5 และ Zone ดีสุด 3 + แย่สุด 3 (ถ้ามีน้อยกว่าใช้ครึ่งหนึ่ง) · ตัวชี้วัดที่ต่ำ = ดี เรียงกลับด้าน · Excel เรียงครบทุกรายการ</p>')}})();
+/* ---- ผลราย DC (A4 แนวตั้ง): ใช้ bwData (ovCalc ราย DC เดิม) ไม่คำนวณใหม่ ---- */
+function dcList(ids){const k=keepFn(),cur=ovAll(k,false),prv=ovAll(k,true),th={day:'ประจำวัน',week:'ประจำสัปดาห์',month:'ประจำเดือน'}[S.mode]||'ช่วงที่เลือก';
+ return ids.map(id=>{const m=smOf(id),B=bwData(m),u=m.kind==='pct'?'%':m.kind==='m'?'baht':'num',t=grTh(m);
+  return{file:'DC-'+id,sys:'Fleet Performance',kpi:{name:m.l,dim:SMA[m.area]+(S.zone?' · Zone '+S.zone:''),unit:u,dec:m.kind==='pct'||m.kind==='x2'?2:m.kind==='x'?1:0,dir:m.hi===false?-1:m.hi===true?1:0,grade:t?(v=>grOf(m,v)):null},
+   period:{th,label:rangeLabel(),prev:B&&B.hasP?prevLabel():''},total:{v:cur?val(cur,m):null,pv:prv?val(prv,m):null},
+   rows:B?B.dc.map(r=>({name:r.name,v:r.v,n:isPerf(m)?r.n:null,pv:r.p})):[],unitN:isPerf(m)?'เที่ยว':'',logo:LOGO,fontCss:$('#fontcss').textContent}})}
+(()=>{const base=window.openExport;window.openExport=function(){base();if(!window.NXDC)return;const bs=document.querySelector('.sheet .btns');if(!bs)return;
+ NXDC.ui(bs,{kpis:SM.map(m=>[m.id,SMA[m.area]+' · '+m.l]),build:dcList,save,stamp,say})}})();
