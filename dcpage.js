@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var C = { navy: '#0a2a5e', navy2: '#16478f', gold: '#d4af37', good: '#1d57b8', goodL: '#8fb8ff', bad: '#d7000f', badL: '#ff8a90', ink: '#0a2a5e', mut: '#5a6987', line: '#e6ebf3', bg: '#f4f6fa', tintG: '#eef4fe', tintB: '#fef2f2', sub: '#c9d3e6' };
-  var GC = { A: ['#0a2a5e', '#d4af37'], B: ['#1d57b8', '#ffffff'], C: ['#dce8fb', '#0a2a5e'], D: ['#f6e7b8', '#5c4700'], F: ['#d7000f', '#ffffff'] };
+  var GC = { A: ['#0a2a5e', '#d4af37'], B: ['#1d57b8', '#ffffff'], C: ['#dce8fb', '#0a2a5e'], D: ['#f6e7b8', '#5c4700'], E: ['#f6d0c2', '#7a2e12'], F: ['#d7000f', '#ffffff'] };
   var ROWS = 31;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var cx = null;
@@ -145,7 +145,7 @@
     d.querySelector('#nxdc-go').onclick = function () {
       var b = this, sel = d.querySelector('#nxdc-k').value, keys = sel === '*' ? cfg.kpis.map(function (k) { return k[0]; }) : [sel], st = cfg.stamp ? cfg.stamp() : 'NIMEX';
       b.disabled = true; say('กำลังสร้างผลราย DC…');
-      Promise.resolve(document.fonts && document.fonts.ready).then(function () { return many(cfg.build(keys), 2); }).then(function (out) {
+      Promise.resolve(document.fonts && document.fonts.ready).then(function () { return cfg.build(keys); }).then(function (L) { return many(L, 2); }).then(function (out) {
         if (!out.length) throw new Error('empty');
         if (out.length === 1) return cfg.save(st + '-' + out[0].name, out[0].blob);
         return zipLib().then(function (Z) { var z = new Z(); out.forEach(function (f) { z.file(st + '-' + f.name, f.blob); }); return z.generateAsync({ type: 'blob' }); }).then(function (bl) { return cfg.save(st + '-DC-Pages.zip', bl); });
